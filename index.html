@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFF9F8">
+<title>AVELA | Your Personal Athletic Assistant</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #FFF9F8;
+  color: #51434B;
+}
+header {
+  text-align: center;
+  padding: 25px 15px;
+}
+.logo {
+  font-size: 43px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #D78FAF;
+}
+.tagline { color: #927C86; font-size: 13px; }
+main {
+  max-width: 520px;
+  margin: 35px auto;
+  padding: 25px;
+}
+.screen { display: none; }
+.screen.active { display: block; }
+h1 { font-size: 30px; line-height: 1.2; }
+p { color: #927C86; line-height: 1.6; }
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 16px 24px;
+  background: #DDA6BD;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.primary { width: 100%; margin-top: 20px; }
+.secondary {
+  background: transparent;
+  color: #927C86;
+  width: 100%;
+  margin-top: 12px;
+}
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #EBDCE2;
+  border-radius: 14px;
+  margin: 10px 0 20px;
+  font-size: 16px;
+  background: white;
+}
+label { font-weight: bold; font-size: 14px; }
+.colors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 15px;
+}
+.color {
+  height: 75px;
+  border: 3px solid transparent;
+  border-radius: 15px;
+  color: #51434B;
+}
+.color.selected { border-color: #51434B; }
+.welcome {
+  text-align: center;
+  padding-top: 45px;
+}
+.heart { font-size: 55px; color: #DDA6BD; }
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  margin: 20px 0;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #B49DA7;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AVELA</div>
+  <div class="tagline">ur personal athletic assistant</div>
+</header>
+
+<main>
+  <section class="screen active" id="welcome">
+    <div class="welcome">
+      <div class="heart">♡</div>
+      <h1>Your athlete life,<br>all in one place.</h1>
+      <p>Fuel. Recover. Grow. Feel your best.</p>
+    </div>
+    <button class="primary" onclick="showScreen('about')">Get Started →</button>
+    <button class="secondary" onclick="alert('Log in is coming soon!')">Already have an account? Log in</button>
+  </section>
+
+  <section class="screen" id="about">
+    <p>GETTING TO KNOW YOU · 01</p>
+    <h1>Let's start with you.</h1>
+    <p>Avela is yours. Let's make it feel that way.</p>
+
+    <label>What should we call you?</label>
+    <input id="athleteName" placeholder="First name">
+
+    <label>When's your birthday?</label>
+    <input id="birthday" type="date">
+
+    <label>Pick your favorite color</label>
+    <p>This will personalize your Avela experience.</p>
+
+    <div class="colors" id="colors">
+      <button class="color selected" style="background:#F4C6D7" data-color="#F4C6D7" onclick="pickColor(this)">Blush</button>
+      <button class="color" style="background:#BBDCF3" data-color="#BBDCF3" onclick="pickColor(this)">Baby Blue</button>
+      <button class="color" style="background:#C5E5D1" data-color="#C5E5D1" onclick="pickColor(this)">Mint</button>
+      <button class="color" style="background:#F6E8AE" data-color="#F6E8AE" onclick="pickColor(this)">Butter Yellow</button>
+      <button class="color" style="background:#F5CBB5" data-color="#F5CBB5" onclick="pickColor(this)">Peach</button>
+      <button class="color" style="background:#D8C9F0" data-color="#D8C9F0" onclick="pickColor(this)">Lilac</button>
+      <button class="color" style="background:#B9DFDD" data-color="#B9DFDD" onclick="pickColor(this)">Soft Teal</button>
+      <button class="color" style="background:#F3EBDD" data-color="#F3EBDD" onclick="pickColor(this)">Cream</button>
+    </div>
+
+    <button class="primary" onclick="continueOnboarding()">Continue →</button>
+    <button class="secondary" onclick="showScreen('welcome')">← Back</button>
+  </section>
+
+  <section class="screen" id="basketball">
+    <p>GETTING TO KNOW YOU · 02</p>
+    <h1>Your basketball life.</h1>
+    <p>We'll build your athlete profile next.</p>
+    <div class="card">
+      <h3 id="helloName">Welcome to Avela!</h3>
+      <p>Your profile is getting started. More onboarding screens are coming next.</p>
+    </div>
+    <button class="primary" onclick="alert('Basketball profile is our next build!')">Continue →</button>
+    <button class="secondary" onclick="showScreen('about')">← Back</button>
+  </section>
+</main>
+
+<footer>MADE FOR ATHLETES ♡</footer>
+
+<script>
+let favoriteColor = '#F4C6D7';
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function pickColor(button) {
+  document.querySelectorAll('.color').forEach(b => b.classList.remove('selected'));
+  button.classList.add('selected');
+  favoriteColor = button.dataset.color;
+  document.querySelectorAll('.primary').forEach(b => {
+    b.style.backgroundColor = favoriteColor;
+  });
+}
+
+function continueOnboarding() {
+  const name = document.getElementById('athleteName').value.trim();
+  const birthday = document.getElementById('birthday').value;
+
+  if (!name || !birthday) {
+    alert('Please enter your name and birthday first.');
+    return;
+  }
+
+  document.getElementById('helloName').textContent = 'Welcome, ' + name + '!';
+  showScreen('basketball');
+}
+</script>
+
+</body>
+</html>
