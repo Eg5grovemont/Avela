@@ -7,32 +7,72 @@
 <meta name="theme-color" content="#FFF9F8">
 <title>AVELA | Your Personal Athletic Assistant</title>
 <style>
+:root {
+  --accent: #F4C6D7;
+  --ink: #51434B;
+  --muted: #927C86;
+  --paper: #FFF9F8;
+  --line: #EBDCE2;
+}
 * { box-sizing: border-box; }
-body { margin:0; font-family:Arial,sans-serif; background:#FFF9F8; color:#51434B; }
-header { text-align:center; padding:25px 15px; }
-.logo { font-size:43px; font-weight:800; letter-spacing:8px; color:#D78FAF; }
-.tagline { color:#927C86; font-size:13px; }
-main { max-width:540px; margin:25px auto; padding:25px; }
-.screen { display:none; }
-.screen.active { display:block; }
-h1 { font-size:30px; line-height:1.2; }
-p { color:#927C86; line-height:1.6; }
-button { border:0; border-radius:30px; padding:15px 20px; font-size:15px; font-weight:bold; cursor:pointer; }
-.primary { width:100%; margin-top:22px; background:var(--accent,#DDA6BD); color:white; }
-.secondary { width:100%; margin-top:12px; background:transparent; color:#927C86; }
-input, select { width:100%; padding:16px; border:1px solid #EBDCE2; border-radius:14px; margin:10px 0 20px; font-size:16px; background:white; color:#51434B; }
-label { font-weight:bold; font-size:14px; display:block; margin-top:22px; }
-.colors, .choices { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
-.color { min-height:70px; color:#51434B; border:3px solid transparent; }
-.color.selected { border-color:#51434B; }
-.choice { background:white; border:1.5px solid #EBDCE2; color:#66545E; min-height:58px; }
-.choice.selected { background:#F8E8EF; border:2px solid #D78FAF; color:#51434B; }
-.note { font-size:12px; }
-.welcome { text-align:center; padding:45px 0; }
-.heart { font-size:55px; color:#DDA6BD; }
-.card { background:white; padding:22px; border-radius:20px; margin:20px 0; }
-footer { text-align:center; padding:25px; color:#B49DA7; font-size:11px; letter-spacing:3px; }
-.step { font-size:11px; letter-spacing:2px; color:#B58B9E; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+header { text-align: center; padding: 22px 15px 12px; }
+.logo { font-size: 38px; font-weight: 800; letter-spacing: 8px; color: #D78FAF; }
+.tagline { color: var(--muted); font-size: 12px; margin-top: 5px; }
+main { max-width: 650px; margin: 15px auto 35px; padding: 20px; }
+.screen { display: none; }
+.screen.active { display: block; }
+.welcome { text-align: center; padding: 45px 0 25px; }
+.heart { font-size: 60px; color: #DDA6BD; }
+h1 { font-size: 29px; line-height: 1.2; margin: 12px 0; }
+h2 { font-size: 20px; margin: 25px 0 10px; }
+p { color: var(--muted); line-height: 1.6; }
+.step-label { color: #B58B9E; font-size: 11px; letter-spacing: 2px; font-weight: bold; }
+.progress-wrap { height: 7px; background: #F0E5E9; border-radius: 10px; overflow: hidden; margin: 18px 0 28px; }
+.progress { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.field { margin: 22px 0; }
+.field label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 9px; }
+.hint { font-size: 12px; margin: -3px 0 10px; }
+input, select, textarea {
+  width: 100%; padding: 15px; border: 1px solid var(--line);
+  border-radius: 13px; background: white; color: var(--ink);
+  font: inherit; font-size: 15px;
+}
+textarea { min-height: 95px; resize: vertical; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice {
+  min-height: 52px; border: 1px solid var(--line); border-radius: 14px;
+  background: white; color: var(--ink); padding: 12px;
+  font-size: 13px; cursor: pointer;
+}
+.choice.selected { background: color-mix(in srgb, var(--accent) 35%, white); border: 2px solid #C88CA7; font-weight: bold; }
+.primary {
+  display: block; width: 100%; padding: 17px; border: 0;
+  border-radius: 30px; background: var(--accent); color: white;
+  font-size: 16px; font-weight: bold; margin-top: 25px; cursor: pointer;
+}
+.secondary {
+  display: block; width: 100%; padding: 14px; border: 0;
+  background: transparent; color: var(--muted); font-size: 14px;
+  margin-top: 8px; cursor: pointer;
+}
+.card { background: white; border: 1px solid #F0E5E9; border-radius: 18px; padding: 18px; margin: 14px 0; }
+.small { font-size: 12px; }
+.color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.color-choice { min-height: 58px; border: 3px solid transparent; border-radius: 13px; color: var(--ink); font-weight: bold; cursor: pointer; }
+.color-choice.selected { border-color: #51434B; }
+.review-item { padding: 12px 0; border-bottom: 1px solid #F0E5E9; }
+.review-item strong { display: block; margin-bottom: 5px; }
+.notice { background: #F8EFF3; border-radius: 14px; padding: 14px; font-size: 12px; color: #765E69; line-height: 1.5; }
+footer { text-align: center; padding: 20px; color: #B49DA7; font-size: 10px; letter-spacing: 3px; }
+@media(max-width:430px) {
+  main { padding: 17px; }
+  h1 { font-size: 26px; }
+  .choices { grid-template-columns: 1fr 1fr; }
+}
 </style>
 </head>
 <body>
@@ -42,107 +82,216 @@ footer { text-align:center; padding:25px; color:#B49DA7; font-size:11px; letter-
 </header>
 
 <main>
-<section class="screen active" id="welcome">
-  <div class="welcome">
-    <div class="heart">♡</div>
-    <h1>Your athlete life,<br>all in one place.</h1>
-    <p>Fuel. Recover. Grow. Feel your best.</p>
-  </div>
-  <button class="primary" onclick="showScreen('about')">Get Started →</button>
-  <button class="secondary" onclick="alert('Log in is coming soon!')">Already have an account? Log in</button>
-</section>
+  <section id="welcome" class="screen active">
+    <div class="welcome">
+      <div class="heart">♡</div>
+      <h1>Your athlete life,<br>all in one place.</h1>
+      <p>Fuel. Recover. Grow. Feel your best.</p>
+    </div>
+    <button class="primary" onclick="startOnboarding()">Get Started →</button>
+    <button class="secondary" onclick="alert('Account sign-in will be added when secure accounts are ready.')">Already have an account? Log in</button>
+  </section>
 
-<section class="screen" id="about">
-  <p class="step">GETTING TO KNOW YOU · 01</p>
-  <h1>Let's start with you.</h1>
-  <p>Avela is yours. Let's make it feel that way.</p>
+  <section id="wizard" class="screen">
+    <div class="step-label" id="stepLabel"></div>
+    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+    <h1 id="stepTitle"></h1>
+    <p id="stepDescription"></p>
+    <div id="fields"></div>
+    <div class="notice" id="stepNotice" style="display:none"></div>
+    <button class="primary" id="continueButton" onclick="nextStep()">Continue →</button>
+    <button class="secondary" id="backButton" onclick="previousStep()">← Back</button>
+  </section>
 
-  <label>What should we call you?</label>
-  <input id="athleteName" placeholder="First name">
-
-  <label>When's your birthday?</label>
-  <input id="birthday" type="date">
-
-  <label>Pick your favorite color</label>
-  <p class="note">This will personalize your Avela experience.</p>
-  <div class="colors">
-    <button class="color selected" style="background:#F4C6D7" data-color="#F4C6D7" onclick="pickColor(this)">Blush</button>
-    <button class="color" style="background:#BBDCF3" data-color="#BBDCF3" onclick="pickColor(this)">Baby Blue</button>
-    <button class="color" style="background:#C5E5D1" data-color="#C5E5D1" onclick="pickColor(this)">Mint</button>
-    <button class="color" style="background:#F6E8AE" data-color="#F6E8AE" onclick="pickColor(this)">Butter Yellow</button>
-    <button class="color" style="background:#F5CBB5" data-color="#F5CBB5" onclick="pickColor(this)">Peach</button>
-    <button class="color" style="background:#D8C9F0" data-color="#D8C9F0" onclick="pickColor(this)">Lilac</button>
-    <button class="color" style="background:#B9DFDD" data-color="#B9DFDD" onclick="pickColor(this)">Soft Teal</button>
-    <button class="color" style="background:#F3EBDD" data-color="#F3EBDD" onclick="pickColor(this)">Cream</button>
-  </div>
-  <button class="primary" onclick="continueAbout()">Continue →</button>
-  <button class="secondary" onclick="showScreen('welcome')">← Back</button>
-</section>
-
-<section class="screen" id="basketball">
-  <p class="step">GETTING TO KNOW YOU · 02</p>
-  <h1>Your basketball profile.</h1>
-  <p>Tell Avela a little about your game.</p>
-
-  <label>What position do you play?</label>
-  <p class="note">Choose all that apply.</p>
-  <div class="choices" id="positions">
-    <button class="choice" onclick="toggleChoice(this)">Point Guard</button>
-    <button class="choice" onclick="toggleChoice(this)">Shooting Guard</button>
-    <button class="choice" onclick="toggleChoice(this)">Small Forward</button>
-    <button class="choice" onclick="toggleChoice(this)">Power Forward</button>
-    <button class="choice" onclick="toggleChoice(this)">Center</button>
-    <button class="choice" onclick="toggleChoice(this)">Multiple / Unsure</button>
-  </div>
-
-  <label>What level do you play?</label>
-  <select id="level">
-    <option value="">Choose your level</option>
-    <option>Recreational</option>
-    <option>Middle School</option>
-    <option>JV</option>
-    <option>Varsity</option>
-    <option>Club / AAU</option>
-    <option>High School + Club</option>
-    <option>College</option>
-    <option>Professional</option>
-    <option>Other</option>
-  </select>
-
-  <label>How often do you train?</label>
-  <select id="frequency">
-    <option value="">Choose frequency</option>
-    <option>Light — 1–2 sessions per week</option>
-    <option>Moderate — 3–4 sessions per week</option>
-    <option>High — 5–6 sessions per week</option>
-    <option>Very high — daily or multiple sessions</option>
-    <option>Varies by season</option>
-  </select>
-
-  <label>Do you play any other sports?</label>
-  <input id="otherSports" placeholder="Optional — list other sports">
-
-  <button class="primary" onclick="finishBasketball()">Continue →</button>
-  <button class="secondary" onclick="showScreen('about')">← Back</button>
-</section>
-
-<section class="screen" id="next">
-  <p class="step">GETTING TO KNOW YOU · 03</p>
-  <h1>You're getting started!</h1>
-  <div class="card">
-    <h3 id="helloName">Welcome to Avela!</h3>
-    <p>Your basketball profile has been filled out in this session.</p>
-    <p id="summary"></p>
-  </div>
-  <button class="primary" onclick="alert('Physical Profile is our next build!')">Continue →</button>
-  <button class="secondary" onclick="showScreen('basketball')">← Back</button>
-</section>
+  <section id="complete" class="screen">
+    <div class="welcome">
+      <div class="heart">♡</div>
+      <p class="step-label">ONBOARDING COMPLETE</p>
+      <h1>Welcome to your Avela.</h1>
+      <p id="finishMessage">Your athlete profile is ready for its next chapter.</p>
+    </div>
+    <div class="card">
+      <h2>Your profile is started!</h2>
+      <p>Next we'll build your personalized home dashboard, calendar, and connected athlete tools.</p>
+    </div>
+   <button class="primary" onclick="currentStep=steps.length-1;renderStep();showScreen('wizard')">Review my answers</button>
+    <button class="secondary" onclick="showScreen('welcome')">Return to welcome</button>
+  </section>
 </main>
-
 <footer>MADE FOR ATHLETES ♡</footer>
 
 <script>
-let favoriteColor = '#F4C6D7';
+const colors = [
+  ['Blush','#F4C6D7'], ['Baby Blue','#BBDCF3'],
+  ['Mint','#C5E5D1'], ['Butter Yellow','#F6E8AE'],
+  ['Peach','#F5CBB5'], ['Lilac','#D8C9F0'],
+  ['Soft Teal','#B9DFDD'], ['Cream','#F3EBDD']
+];
+
+const steps = [
+{
+ title:'Let’s start with you.',
+ description:'Avela is yours. Let’s make it feel that way.',
+ fields:[
+  {id:'name',label:'What should we call you?',type:'text',placeholder:'First name',required:true},
+  {id:'birthday',label:'When’s your birthday?',type:'date',required:true},
+  {id:'favoriteColor',label:'Pick your favorite color',type:'colors'}
+ ]
+},
+{
+ title:'Your basketball profile.',
+ description:'Tell Avela a little about your game.',
+ fields:[
+  {id:'positions',label:'What position do you play?',type:'multi',hint:'Choose all that apply.',options:['Point Guard','Shooting Guard','Small Forward','Power Forward','Center','Multiple / Unsure'],required:true},
+  {id:'level',label:'What level do you play?',type:'select',required:true,options:['Recreational','Middle School','JV','Varsity','Club / AAU','High School + Club','College','Professional','Other']},
+  {id:'training',label:'How often do you train?',type:'select',required:true,options:['Light — 1–2 sessions per week','Moderate — 3–4 sessions per week','High — 5–6 sessions per week','Very high — daily or multiple sessions','Varies by season']},
+  {id:'otherSports',label:'Do you play other sports?',type:'text',placeholder:'Optional — list other sports'}
+ ]
+},
+{
+ title:'Your physical profile.',
+ description:'A little context helps Avela organize hydration and athlete support. These details are private in this prototype.',
+ notice:'Height and weight are not used for appearance comparisons, rankings, or weight-loss goals.',
+ fields:[
+  {id:'height',label:'Height',type:'text',placeholder:'Example: 5 ft 6 in'},
+  {id:'weight',label:'Weight (optional)',type:'text',placeholder:'Pounds'},
+  {id:'practiceSweat',label:'How much do you usually sweat at practice?',type:'select',options:['Light','Moderate','Heavy','Not sure']},
+  {id:'gameSweat',label:'How much do you usually sweat during games?',type:'select',options:['Light','Moderate','Heavy','Not sure']}
+ ]
+},
+{
+ title:'Your whole athlete life.',
+ description:'Help Avela understand how school, sports, and everything else fit into your week.',
+ fields:[
+  {id:'schoolSchedule',label:'What is your typical school schedule?',type:'textarea',placeholder:'Days, start/end times, lunch, early or late days…'},
+  {id:'basketballSchedule',label:'Basketball practices and workouts',type:'textarea',placeholder:'Days, times, duration, individual workouts…'},
+  {id:'gameSchedule',label:'Games and tournaments',type:'textarea',placeholder:'Usual game days, tournaments, travel…'},
+  {id:'otherCommitments',label:'Other commitments',type:'textarea',placeholder:'Other sports, clubs, work, volunteering, family responsibilities, appointments…'},
+  {id:'scheduleNotes',label:'Anything else Avela should know about your week?',type:'textarea',placeholder:'Flexible commitments, rest days, busy periods…'}
+ ]
+},
+{
+ title:'What are your goals?',
+ description:'Choose as many as you like. You can change your priorities later.',
+ fields:[
+  {id:'goals',label:'What would you like Avela to support?',type:'multi',options:['Basketball skills','Shooting','Ball handling','Court awareness','Speed and agility','Confidence','Overall health','Energy and wellbeing','Menstrual health','Sleep','Endurance','Strength','Recovery','Managing fatigue','Return after injury','Consistent fueling','Hydration','Easy meal ideas','Balance and consistency','Feeling less overwhelmed','Other']},
+  {id:'topGoal',label:'Which goal matters most right now?',type:'text',placeholder:'Your top priority'}
+ ]
+},
+{
+ title:'Your health profile.',
+ description:'Share only what you feel comfortable sharing. You can choose not to disclose anything.',
+ fields:[
+  {id:'conditions',label:'Are there health conditions or concerns you want Avela to know about?',type:'multi',hint:'Select any that apply.',options:['POTS','EDS / Hypermobility','Dysautonomia','RED-S','PCOS','MCAS','Celiac disease','Iron deficiency','Anemia','Vitamin D deficiency','Type 1 diabetes','Type 2 diabetes','IBS','Crohn’s disease','Ulcerative colitis','Hypothyroidism','Hashimoto’s','Asthma','Endometriosis','Food allergies / intolerances','Other','None','Not sure','Prefer not to disclose']},
+  {id:'healthNotes',label:'Anything else you want to share?',type:'textarea',placeholder:'Optional notes, care-team guidance, or questions…'}
+ ]
+},
+{
+ title:'A little more about your health.',
+ description:'Only answer what is relevant. Avela does not diagnose conditions or replace your healthcare team.',
+ notice:'If you have care-team instructions or activity restrictions, follow those instructions. Avela is an organizer, not a medical decision-maker.',
+ fields:[
+  {id:'diagnosisStatus',label:'Are the conditions you selected diagnosed, suspected, or being investigated?',type:'multi',options:['Diagnosed by a healthcare professional','Suspected','Being investigated','Previously diagnosed','Not sure','Prefer not to say']},
+  {id:'healthImpact',label:'How do these concerns affect everyday life?',type:'multi',options:['School','Basketball or exercise','Sleep','Energy','Eating or hydration','Recovery','Daily activities','They do not currently affect me','Not sure','Prefer not to say']},
+  {id:'careTeam',label:'Do you have care-team guidance or restrictions you want to remember?',type:'textarea',placeholder:'Optional — enter existing instructions in your own words.'},
+  {id:'medicationNotes',label:'Optional medication or supplement notes',type:'textarea',placeholder:'Names or questions only. Do not change a treatment based on this prototype.'}
+ ]
+},
+{
+ title:'Symptoms & daily wellbeing.',
+ description:'A quick check-in can help you notice patterns over time. You are never judged for how you feel.',
+ fields:[
+  {id:'symptoms',label:'Which symptoms do you experience?',type:'multi',options:['Unusual tiredness','Low energy','Brain fog','Dizziness or lightheadedness','Racing heartbeat','Joint pain or instability','Muscle soreness','Nausea','Bloating or stomach discomfort','Headaches or migraines','Shortness of breath','Allergy symptoms','Sleep difficulties','Menstrual changes','Other','None','Not sure']},
+  {id:'symptomImpact',label:'Where do symptoms affect you?',type:'multi',options:['School','Basketball','At rest','At home','During everyday activities','Not sure','Prefer not to say']},
+  {id:'mood',label:'How have you been feeling lately?',type:'select',options:['Good','Okay','Neutral','Stressed','Low','Overwhelmed','Prefer not to say']},
+  {id:'moodFactors',label:'What tends to affect your mood or stress?',type:'multi',options:['School','Basketball','Friends or relationships','Family','Sleep','Physical health','Personal stress','Not sure','Prefer not to say']},
+  {id:'wellbeingNotes',label:'Anything else you want to check in about?',type:'textarea',placeholder:'Optional. You can leave this blank.'}
+ ]
+},
+{
+ title:'Menstrual health.',
+ description:'This section is optional and available whether you currently get periods, have irregular cycles, or do not want to track.',
+ fields:[
+  {id:'periodStatus',label:'Which best describes you?',type:'select',options:['I currently get periods','My periods are irregular or unpredictable','I do not currently get periods','I have not started getting periods','I prefer not to track','I am not sure']},
+  {id:'periodHistory',label:'Do you remember any previous period dates?',type:'textarea',placeholder:'Optional: enter as many start and end dates as you remember.'},
+  {id:'periodSymptoms',label:'Symptoms you may experience',type:'multi',options:['Cramps','Headaches','Fatigue','Bloating','Mood changes','Other','None','Prefer not to say']},
+  {id:'cycleChanges',label:'Have you noticed changes in your cycle?',type:'textarea',placeholder:'Optional: changes in timing, frequency, or symptoms.'},
+  {id:'periodNotes',label:'Anything else Avela should know?',type:'textarea',placeholder:'Optional notes or questions.'}
+ ]
+},
+{
+ title:'Deficiencies & lab history.',
+ description:'This section can help organize information you already have. Avela will not interpret labs or recommend treatment changes.',
+ fields:[
+  {id:'deficiencies',label:'Have you been told you have any deficiencies?',type:'multi',options:['Iron deficiency','Iron-deficiency anemia','Other anemia','Vitamin D','Vitamin B12','Folate','Calcium','Magnesium','Zinc','Other','Not sure','None','Prefer not to say']},
+  {id:'deficiencyStatus',label:'What is the status?',type:'select',options:['Diagnosed','Previously diagnosed','Suspected','Being investigated','Not sure','Prefer not to say']},
+  {id:'labHistory',label:'Manually enter any lab history you want to organize',type:'textarea',placeholder:'Test name, result, units, date, and reference range if provided. Optional.'},
+  {id:'supplementNotes',label:'Optional supplement or treatment notes',type:'textarea',placeholder:'Record existing care-team instructions or questions.'}
+ ]
+},
+{
+ title:'Injury history.',
+ description:'Include current or previous injuries from basketball, other sports, or everyday life.',
+ fields:[
+  {id:'injuries',label:'Which injury areas or types apply?',type:'multi',options:['Ankle','Knee','Hip','Back','Shoulder','Wrist or hand','Foot','Muscle strain','Tendon injury','Ligament injury','Stress injury or fracture','Concussion history','Other','None','Not sure']},
+  {id:'injuryStatus',label:'What is the current status?',type:'multi',options:['Currently recovering','In rehabilitation','Returned to activity','Ongoing or recurring','Fully recovered per care team','Unsure','Not applicable']},
+  {id:'injuryDetails',label:'Optional injury details',type:'textarea',placeholder:'Body area, side, approximate date, clinician diagnosis if known, treatment, or restrictions.'}
+ ]
+},
+{
+ title:'Rehabilitation & physical therapy.',
+ description:'Avela can organize exercises and instructions provided by your therapist. It will not create or change a rehab program.',
+ fields:[
+  {id:'rehabTypes',label:'Which types of rehabilitation apply?',type:'multi',options:['Physical therapy','Post-operative','Injury-specific rehab','Mobility','Strength rehabilitation','Return-to-sport','Neurological rehabilitation','Hypermobility-focused','Health-condition support','Other','None']},
+  {id:'rehabSchedule',label:'Do you have a PT or rehab schedule?',type:'textarea',placeholder:'Days, appointment times, or existing schedule.'},
+  {id:'rehabExercises',label:'Optional prescribed exercise notes',type:'textarea',placeholder:'Enter therapist-provided exercise names and instructions as given.'}
+ ]
+},
+{
+ title:'Nutrition & fueling.',
+ description:'No calorie or macro counting. Avela focuses on practical, flexible fueling support.',
+ fields:[
+  {id:'foodPreferences',label:'What foods do you enjoy?',type:'textarea',placeholder:'Favorite meals, snacks, ingredients…'},
+  {id:'foodDislikes',label:'Foods you dislike or find difficult to eat',type:'textarea',placeholder:'Optional.'},
+  {id:'foodRestrictions',label:'Allergies, intolerances, or dietary preferences',type:'textarea',placeholder:'Include any important food allergies or restrictions.'},
+  {id:'foodRoutine',label:'What does a typical day of eating look like?',type:'textarea',placeholder:'Breakfast, lunch, snacks, practice or game fueling, dinner…'},
+  {id:'foodChallenges',label:'What makes fueling difficult sometimes?',type:'multi',options:['Busy school schedule','Not hungry in the morning','Limited time between school and practice','Travel or games','Food availability','Stomach discomfort','Remembering snacks','Nothing in particular','Other']},
+  {id:'cooking',label:'What food preparation works for you?',type:'multi',options:['No-prep meals','Quick snacks','Microwave','Blender','Stovetop','Oven','Meal prep','Family meals','Not sure']}
+ ]
+},
+{
+ title:'Sleep & recovery.',
+ description:'Recovery is part of being an athlete. This section helps Avela understand your routines without turning rest into another task.',
+ fields:[
+  {id:'sleepSchedule',label:'What is your usual sleep schedule?',type:'textarea',placeholder:'Approximate bedtime, wake time, and how it changes on weekends.'},
+  {id:'naps',label:'Do you take naps?',type:'select',options:['Often','Sometimes','Rarely','Never','Varies']},
+  {id:'recoveryFeeling',label:'How recovered do you usually feel?',type:'select',options:['Very recovered','Pretty good','Neutral','More tired than usual','Really struggling','It varies']},
+  {id:'recoveryMethods',label:'Which recovery methods do you have access to?',type:'multi',options:['Stretching or mobility','Foam roller','Massage gun','TENS unit','Compression boots / Normatec','Ice bath','Cupping','Heated cupping','Massage','Physical therapy','Other','None']},
+  {id:'recoveryNotes',label:'Anything else about recovery?',type:'textarea',placeholder:'Optional notes about soreness, rest days, or recovery access.'}
+ ]
+},
+{
+ title:'Meet your Avela assistant.',
+ description:'Give your assistant a name and choose the way it communicates with you.',
+ fields:[
+  {id:'assistantName',label:'What would you like to name your assistant?',type:'text',placeholder:'Choose a name'},
+  {id:'assistantTone',label:'Choose its personality',type:'select',options:['Calm & Supportive','Cheerleader','Competitive & Motivating','Direct & Straightforward','Balanced']},
+  {id:'assistantHumor',label:'How much humor?',type:'select',options:['None','Occasional','Lots']},
+  {id:'assistantEmojis',label:'Emoji preference',type:'select',options:['None','Some','Frequent']},
+  {id:'assistantLength',label:'Response length',type:'select',options:['Short','Balanced','Detailed']},
+  {id:'assistantCheckins',label:'How often should Avela check in?',type:'select',options:['Minimal','Normal','Frequent']}
+ ]
+},
+{
+ title:'Review your Avela profile.',
+ description:'Take a look at your answers. You can go back to any section and make changes.',
+ review:true
+}
+];
+
+let currentStep = 0;
+let answers = {favoriteColor:'#F4C6D7'};
+let activeStep = 'welcome';
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -150,47 +299,175 @@ function showScreen(id) {
   window.scrollTo(0,0);
 }
 
-function pickColor(button) {
-  document.querySelectorAll('.color').forEach(b => b.classList.remove('selected'));
-  button.classList.add('selected');
-  favoriteColor = button.dataset.color;
-  document.documentElement.style.setProperty('--accent', favoriteColor);
+function startOnboarding() {
+  currentStep = 0;
+  activeStep = 'wizard';
+  renderStep();
+  showScreen('wizard');
 }
 
-function continueAbout() {
-  const name = document.getElementById('athleteName').value.trim();
-  const birthday = document.getElementById('birthday').value;
-  if (!name || !birthday) {
-    alert('Please enter your name and birthday first.');
+function safe(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function renderField(field) {
+  const value = answers[field.id];
+  let html = `<div class="field"><label>${safe(field.label)}</label>`;
+  if (field.hint) html += `<p class="hint">${safe(field.hint)}</p>`;
+
+  if (field.type === 'colors') {
+    html += `<div class="color-grid">`;
+    colors.forEach(([name,hex]) => {
+      html += `<button type="button" class="color-choice ${value===hex?'selected':''}" style="background:${hex}" data-color="${hex}">${name}</button>`;
+    });
+    html += `</div>`;
+  } else if (field.type === 'multi') {
+    const selected = Array.isArray(value) ? value : [];
+    html += `<div class="choices">`;
+    field.options.forEach(option => {
+      html += `<button type="button" class="choice ${selected.includes(option)?'selected':''}" data-field="${field.id}" data-option="${safe(option)}">${safe(option)}</button>`;
+    });
+    html += `</div>`;
+  } else if (field.type === 'select') {
+    html += `<select data-input="${field.id}"><option value="">Choose an option</option>`;
+    field.options.forEach(option => {
+      html += `<option ${value===option?'selected':''} value="${safe(option)}">${safe(option)}</option>`;
+    });
+    html += `</select>`;
+  } else if (field.type === 'textarea') {
+    html += `<textarea data-input="${field.id}" placeholder="${safe(field.placeholder||'')}">${safe(value||'')}</textarea>`;
+  } else {
+    html += `<input data-input="${field.id}" type="${field.type}" value="${safe(value||'')}" placeholder="${safe(field.placeholder||'')}">`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+function renderStep() {
+  const step = steps[currentStep];
+  document.getElementById('stepLabel').textContent =
+    `GETTING TO KNOW YOU · ${String(currentStep+1).padStart(2,'0')} OF ${steps.length}`;
+  document.getElementById('progress').style.width =
+    `${((currentStep+1)/steps.length)*100}%`;
+  document.getElementById('stepTitle').textContent = step.title;
+  document.getElementById('stepDescription').textContent = step.description;
+  document.getElementById('stepNotice').style.display = step.notice ? 'block':'none';
+  document.getElementById('stepNotice').textContent = step.notice || '';
+  document.getElementById('backButton').style.display = currentStep===0?'none':'block';
+  document.getElementById('continueButton').textContent =
+    currentStep===steps.length-1?'Finish onboarding ♡':'Continue →';
+
+  if (step.review) {
+    document.getElementById('fields').innerHTML = renderReview();
+  } else {
+    document.getElementById('fields').innerHTML = step.fields.map(renderField).join('');
+  }
+  document.documentElement.style.setProperty('--accent',answers.favoriteColor || '#F4C6D7');
+  window.scrollTo(0,0);
+}
+
+function renderReview() {
+  const labels = {
+    name:'Name',birthday:'Birthday',favoriteColor:'Favorite color',
+    positions:'Basketball positions',level:'Playing level',training:'Training frequency',
+    height:'Height',weight:'Weight',practiceSweat:'Practice sweat level',gameSweat:'Game sweat level',
+    schoolSchedule:'School schedule',basketballSchedule:'Basketball schedule',
+    gameSchedule:'Games',otherCommitments:'Other commitments',
+    goals:'Goals',topGoal:'Top priority',conditions:'Health profile',
+    healthNotes:'Health notes',diagnosisStatus:'Diagnosis status',
+    healthImpact:'Everyday impact',careTeam:'Care-team guidance',
+    symptoms:'Symptoms',symptomImpact:'Symptom impact',mood:'Mood check-in',
+    periodStatus:'Menstrual health',periodHistory:'Period history',
+    deficiencies:'Deficiencies',labHistory:'Lab history',
+    injuries:'Injury history',injuryStatus:'Injury status',
+    rehabTypes:'Rehabilitation',rehabSchedule:'Rehab schedule',
+    foodPreferences:'Food preferences',foodRestrictions:'Food restrictions',
+    foodRoutine:'Food routine',foodChallenges:'Fueling challenges',
+    sleepSchedule:'Sleep schedule',recoveryFeeling:'Recovery check-in',
+    recoveryMethods:'Recovery methods',assistantName:'Assistant name',
+    assistantTone:'Assistant personality',assistantLength:'Response length'
+  };
+  let html = '<div class="card">';
+  Object.keys(labels).forEach(key => {
+    let value = answers[key];
+    if (Array.isArray(value)) value = value.join(', ');
+    if (key==='favoriteColor' && value) value = colors.find(c=>c[1]===value)?.[0] || value;
+    if (value) html += `<div class="review-item"><strong>${labels[key]}</strong>${safe(value)}</div>`;
+  });
+  html += '</div><p class="small">You can use the Back button to edit your answers.</p>';
+  return html;
+}
+
+function nextStep() {
+  const step = steps[currentStep];
+  if (currentStep===0) {
+    if (!answers.name?.trim() || !answers.birthday) {
+      alert('Please enter your first name and birthday to continue.');
+      return;
+    }
+  }
+  if (currentStep===1) {
+    if (!answers.positions?.length || !answers.level || !answers.training) {
+      alert('Please choose your position, playing level, and training frequency.');
+      return;
+    }
+  }
+  if (currentStep < steps.length-1) {
+    currentStep++;
+    renderStep();
+  } else {
+    const firstName = answers.name || 'athlete';
+    document.getElementById('finishMessage').textContent =
+      `You did it, ${firstName}! Your Avela profile is ready for the next step.`;
+    showScreen('complete');
+  }
+}
+
+function previousStep() {
+  if (currentStep > 0) {
+    currentStep--;
+    renderStep();
+  } else {
+    showScreen('welcome');
+  }
+}
+
+document.getElementById('fields').addEventListener('input', event => {
+  const id = event.target.dataset.input;
+  if (id) answers[id] = event.target.value;
+});
+
+document.getElementById('fields').addEventListener('change', event => {
+  const id = event.target.dataset.input;
+  if (id) answers[id] = event.target.value;
+});
+
+document.getElementById('fields').addEventListener('click', event => {
+  const colorButton = event.target.closest('[data-color]');
+  if (colorButton) {
+    answers.favoriteColor = colorButton.dataset.color;
+    renderStep();
     return;
   }
-  document.getElementById('helloName').textContent = 'Welcome, ' + name + '!';
-  showScreen('basketball');
-}
-
-function toggleChoice(button) {
-  button.classList.toggle('selected');
-}
-
-function finishBasketball() {
-  const positions = [...document.querySelectorAll('#positions .selected')].map(b => b.textContent);
-  const level = document.getElementById('level').value;
-  const frequency = document.getElementById('frequency').value;
-
-  if (!positions.length || !level || !frequency) {
-    alert('Please select your position, playing level, and training frequency.');
-    return;
+  const choice = event.target.closest('[data-field]');
+  if (choice) {
+    const id = choice.dataset.field;
+    const option = choice.dataset.option;
+    let selected = Array.isArray(answers[id]) ? [...answers[id]] : [];
+    if (selected.includes(option)) selected = selected.filter(x=>x!==option);
+    else {
+      if (['conditions','symptoms','injuries','rehabTypes'].includes(id)) {
+        selected = selected.filter(x=>!['None','Not sure','Prefer not to disclose'].includes(x));
+        if (['None','Not sure','Prefer not to disclose'].includes(option)) selected = [];
+      }
+      selected.push(option);
+    }
+    answers[id] = selected;
+    renderStep();
   }
-
-  const sports = document.getElementById('otherSports').value.trim();
-  document.getElementById('summary').textContent =
-    'Positions: ' + positions.join(', ') +
-    ' | Level: ' + level +
-    ' | Training: ' + frequency +
-    (sports ? ' | Other sports: ' + sports : '');
-
-  showScreen('next');
-}
+});
 </script>
 </body>
 </html>
